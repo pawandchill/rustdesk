@@ -1,3 +1,16 @@
+# NovQdesk
+
+NovQdesk is a branded remote-desktop client preset to connect to
+**desk.novq.org** with zero setup. It is a fork of
+[RustDesk](https://github.com/rustdesk/rustdesk) (upstream v1.5.5) and remains
+free software under the **GNU Affero General Public License v3.0 (AGPL-3.0)**;
+the complete corresponding source is this repository. RustDesk is a trademark
+of its respective owners; NovQdesk is not affiliated with or endorsed by the
+RustDesk project. Upstream documentation, build instructions and credits below
+are preserved.
+
+---
+
 <p align="center">
   <img src="res/logo-header.svg" alt="RustDesk - Your remote desktop"><br>
   <a href="#raw-steps-to-build">Build</a> •

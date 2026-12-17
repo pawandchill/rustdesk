@@ -2515,7 +2515,33 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
     ThrottledInterval::new(i)
 }
 
+/// NovQdesk preset configuration, embedded so the branded client connects to
+/// desk.novq.org with zero user setup. This is the same JSON shape a signed
+/// custom.txt would carry; a custom.txt next to the executable (or
+/// ./custom.txt in debug builds) is still honoured and applied afterwards.
+const NOVQDESK_PRESET_CONFIG: &str = r#"{
+    "app-name": "NovQdesk",
+    "override-settings": {
+        "custom-rendezvous-server": "desk.novq.org",
+        "relay-server": "desk.novq.org",
+        "key": "43Bp0SEyq6r9kpBQaDseqow44NCdP729YrG6HdQuJFA=",
+        "api-server": "",
+        "hide-server-settings": "Y",
+        "register-device": "N"
+    }
+}"#;
+
+fn load_preset_client_config() {
+    match serde_json::from_str::<std::collections::HashMap<String, serde_json::Value>>(
+        NOVQDESK_PRESET_CONFIG,
+    ) {
+        Ok(data) => apply_custom_client(data),
+        Err(e) => log::error!("Failed to parse NovQdesk preset config: {e}"),
+    }
+}
+
 pub fn load_custom_client() {
+    load_preset_client_config();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
@@ -2627,12 +2653,16 @@ pub fn read_custom_client(config: &str) {
         log::error!("Failed to dec custom client config");
         return;
     };
-    let Ok(mut data) =
+    let Ok(data) =
         serde_json::from_slice::<std::collections::HashMap<String, serde_json::Value>>(&data)
     else {
         log::error!("Failed to parse custom client config");
         return;
     };
+    apply_custom_client(data);
+}
+
+fn apply_custom_client(mut data: std::collections::HashMap<String, serde_json::Value>) {
 
     if let Some(app_name) = data.remove("app-name") {
         if let Some(app_name) = app_name.as_str() {

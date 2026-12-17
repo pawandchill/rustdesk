@@ -1,9 +1,11 @@
 # Project-level configuration.
 cmake_minimum_required(VERSION 3.14)
-project(rustdesk LANGUAGES CXX)
+project(novqdesk LANGUAGES CXX)
 
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
+# NovQdesk: keep the internal binary name "rustdesk" for the first build;
+# build scripts, MSI packaging and workflow steps still reference rustdesk.exe.
 set(BINARY_NAME "rustdesk")
 
 # Explicitly opt into modern CMake behaviors to avoid warnings with recent
