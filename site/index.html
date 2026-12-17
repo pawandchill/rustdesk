@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>NovQdesk — Remote Desktop on Your Own Server</title>
+<meta name="description" content="NovQdesk is remote desktop through its own server at desk.novq.org. Connect by ID, unattended access, file transfer and clipboard sync. Windows download coming soon." />
+<link rel="canonical" href="https://desk.novq.org/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="NovQdesk" />
+<meta property="og:title" content="NovQdesk — Remote Desktop on Your Own Server" />
+<meta property="og:description" content="Connect by ID through desk.novq.org. Unattended access, file transfer, clipboard sync. Windows download coming soon." />
+<meta property="og:url" content="https://desk.novq.org/" />
+<meta name="twitter:card" content="summary" />
+<meta name="theme-color" content="#07121f" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230B5FFF'/%3E%3Cstop offset='1' stop-color='%2300C2A8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='8' y='8' width='240' height='240' rx='52' fill='url(%23g)'/%3E%3Cpath d='M62 196 V60 l84 102 V60' fill='none' stroke='%23fff' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='176' cy='168' r='34' fill='none' stroke='%23fff' stroke-width='20'/%3E%3Cpath d='M198 192 L222 216' stroke='%23fff' stroke-width='20' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#07121f; --bg2:#0a1a2c; --panel:#0d2138; --panel2:#10283f;
+    --line:#1c3a57; --ink:#eef6ff; --muted:#9db8d2; --faint:#6e8cab;
+    --blue:#0b5fff; --teal:#00c2a8; --grad:linear-gradient(120deg,var(--blue),var(--teal));
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:20;background:rgba(7,18,31,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:14px;height:64px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:1.22rem;letter-spacing:-.02em;min-height:44px}
+  .brand svg{width:36px;height:36px;flex:none}
+  .brand .q{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+  nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+  nav a:hover{color:var(--ink);background:var(--panel)}
+  .server-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--muted);white-space:nowrap}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none;animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,194,168,.45)}70%{box-shadow:0 0 0 7px rgba(0,194,168,0)}100%{box-shadow:0 0 0 0 rgba(0,194,168,0)}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      linear-gradient(rgba(28,58,87,.35) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(28,58,87,.35) 1px,transparent 1px),
+      radial-gradient(720px 420px at 82% -10%,rgba(11,95,255,.28),transparent 65%),
+      radial-gradient(620px 420px at 8% 110%,rgba(0,194,168,.16),transparent 65%),
+      var(--bg);
+    background-size:44px 44px,44px 44px,auto,auto,auto;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
+  .hero-grid>*{min-width:0}
+  h1{font-size:clamp(2.5rem,5.4vw,4rem);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px;font-weight:800}
+  h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:1.16rem;color:var(--muted);margin:0 0 30px;max-width:34rem}
+  .lede strong{color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:1.02rem;font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:14px;
+    font:inherit;font-weight:700;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer;
+  }
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-primary{background:var(--grad);color:#fff}
+  .btn-primary[aria-disabled="true"]{opacity:.92;cursor:default}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{background:var(--panel)}
+  .cta-note{color:var(--faint);font-size:.9rem;margin:14px 0 0;display:flex;align-items:center;gap:8px}
+  .cta-note .dot{animation:none}
+
+  /* ---------- app window mock ---------- */
+  .window{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+  .win-bar{display:flex;align-items:center;gap:8px;padding:13px 16px;background:var(--bg2);border-bottom:1px solid var(--line)}
+  .win-bar i{width:11px;height:11px;border-radius:50%;background:#274a6b;display:block}
+  .win-bar i:first-child{background:#2f6db3}
+  .win-title{display:flex;align-items:center;gap:8px;margin-left:8px;font-weight:700;font-size:.92rem}
+  .win-title svg{width:20px;height:20px}
+  .win-server{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--faint)}
+  .win-body{padding:24px}
+  .win-label{font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
+  .your-id{font-family:"JetBrains Mono",monospace;font-size:2rem;font-weight:600;letter-spacing:.06em;margin:0 0 4px}
+  .your-id small{display:block;font-family:"Manrope",sans-serif;font-size:.88rem;letter-spacing:0;color:var(--muted);margin-top:4px}
+  .win-divider{height:1px;background:var(--line);margin:22px 0}
+  .connect-row{display:flex;gap:10px}
+  .connect-row input{
+    flex:1;min-width:0;min-height:52px;border-radius:13px;border:1px solid var(--line);background:var(--bg2);
+    color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:1.05rem;letter-spacing:.08em;padding:0 16px;outline:none;
+  }
+  .connect-row input:focus{border-color:var(--teal)}
+  .connect-row input::placeholder{color:var(--faint);letter-spacing:.02em;font-family:"Manrope",sans-serif;font-size:.95rem}
+  .connect-btn{background:var(--grad);color:#fff;border:0;border-radius:13px;min-height:52px;padding:0 22px;font:inherit;font-weight:700;cursor:pointer;flex:none}
+  .win-status{min-height:1.5em;margin:14px 0 0;color:var(--muted);font-size:.92rem}
+  .win-status.ok{color:var(--teal)}
+  .win-status.warn{color:#ffb454}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0}
+  h2{font-size:clamp(1.7rem,3.4vw,2.3rem);letter-spacing:-.025em;margin:0 0 10px;font-weight:800}
+  .sub{color:var(--muted);margin:0 0 36px;max-width:36rem}
+
+  .features{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .feature{background:var(--bg2);padding:24px 20px}
+  .feature .ic{width:42px;height:42px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;margin-bottom:15px}
+  .feature .ic svg{width:21px;height:21px;stroke:var(--teal)}
+  .feature h3{margin:0 0 6px;font-size:1.02rem;letter-spacing:-.01em}
+  .feature p{margin:0;color:var(--muted);font-size:.92rem}
+  .feature code{font-family:"JetBrains Mono",monospace;font-size:.84rem;color:var(--ink)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+  .step{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .step .num{
+    width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;
+    display:grid;place-items:center;margin-bottom:15px;font-size:.95rem;
+  }
+  .step h3{margin:0 0 6px;font-size:1.05rem}
+  .step p{margin:0;color:var(--muted);font-size:.94rem}
+
+  /* ---------- download ---------- */
+  .download{
+    background:linear-gradient(120deg,rgba(11,95,255,.20),rgba(0,194,168,.14)),var(--panel);
+    border:1px solid var(--line);border-radius:24px;padding:40px;
+    display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between;
+  }
+  .download h2{margin-bottom:6px}
+  .download p{color:var(--muted);margin:0;max-width:30rem}
+  .dl-box{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:min(300px,100%)}
+  .dl-soon{
+    display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:15px;
+    background:var(--grad);color:#fff;font-weight:800;font-size:1.05rem;padding:0 26px;text-align:center;
+  }
+  .dl-soon svg{width:21px;height:21px;flex:none}
+  .dl-note{text-align:center;color:var(--faint);font-size:.88rem;margin:0}
+  .copy-server{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 16px;
+    background:rgba(7,18,31,.55);border:1px solid var(--line);border-radius:13px;color:var(--muted);
+    font-family:"JetBrains Mono",monospace;font-size:.9rem;cursor:pointer;width:100%;
+  }
+  .copy-server:hover{color:var(--ink)}
+  .copy-server span:last-child{font-family:"Manrope",sans-serif;font-weight:700;font-size:.85rem;color:var(--teal)}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);font-size:.9rem}
+  .foot{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}
+  .foot a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 2px;display:inline-block}
+  .foot a:hover{color:var(--ink)}
+
+  @media (max-width:920px){
+    .features{grid-template-columns:repeat(2,1fr)}
+    .feature:last-child{grid-column:span 2}
+  }
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:minmax(0,1fr);gap:38px;padding-top:46px;padding-bottom:54px}
+    .steps{grid-template-columns:1fr}
+    section{padding:48px 0}
+    .download{padding:28px 22px}
+    nav a{display:none}
+    nav a:last-child{display:inline-flex}
+  }
+  @media (max-width:520px){
+    .features{grid-template-columns:1fr}
+    .feature:last-child{grid-column:auto}
+    .server-pill{display:none}
+    .connect-row{flex-direction:column}
+    .connect-btn{width:100%}
+    .your-id{font-size:1.7rem}
+    .cta-row{flex-direction:column;align-items:stretch}
+    .cta-row .btn{justify-content:center;text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .dot{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="NovQdesk home">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B5FFF"/><stop offset="1" stop-color="#00C2A8"/></linearGradient></defs><rect x="8" y="8" width="240" height="240" rx="52" fill="url(#lg1)"/><path d="M62 196 V60 l84 102 V60" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="176" cy="168" r="34" fill="none" stroke="#fff" stroke-width="20"/><path d="M198 192 L222 216" stroke="#fff" stroke-width="20" stroke-linecap="round"/></svg>
+      <span>Nov<span class="q">Q</span>desk</span>
+    </a>
+    <nav aria-label="Page">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#download">Download</a>
+    </nav>
+    <span class="server-pill"><span class="dot" aria-hidden="true"></span>desk.novq.org</span>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Your computer,<br />from <span class="grad">anywhere.</span></h1>
+        <p class="lede">NovQdesk is remote desktop through its own server — <strong>desk.novq.org</strong>. Connect by ID, reach your PC when nobody is there, and move files like you were sitting at it.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+            Windows — coming soon
+          </a>
+          <a class="btn btn-ghost" href="#how">How it works</a>
+        </div>
+        <p class="cta-note"><span class="dot" aria-hidden="true"></span>Server live at desk.novq.org · Windows build in progress</p>
+      </div>
+
+      <div class="window" aria-label="Preview of the NovQdesk app">
+        <div class="win-bar">
+          <i></i><i></i><i></i>
+          <span class="win-title">
+            <svg viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B5FFF"/><stop offset="1" stop-color="#00C2A8"/></linearGradient></defs><rect x="8" y="8" width="240" height="240" rx="52" fill="url(#lg2)"/><path d="M62 196 V60 l84 102 V60" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="176" cy="168" r="34" fill="none" stroke="#fff" stroke-width="20"/><path d="M198 192 L222 216" stroke="#fff" stroke-width="20" stroke-linecap="round"/></svg>
+            NovQdesk
+          </span>
+          <span class="win-server">desk.novq.org</span>
+        </div>
+        <div class="win-body">
+          <p class="win-label">Your ID</p>
+          <p class="your-id">123 456 789
+            <small>Share this ID so someone can connect to this device.</small>
+          </p>
+          <div class="win-divider"></div>
+          <p class="win-label"><label for="partner-id">Connect to another device</label></p>
+          <form class="connect-row" id="connect-form">
+            <input id="partner-id" inputmode="numeric" autocomplete="off" placeholder="Enter partner ID" aria-describedby="win-status" />
+            <button class="connect-btn" type="submit">Connect</button>
+          </form>
+          <p class="win-status" id="win-status" role="status">Try it — type any 9-digit ID.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Everything remote, nothing extra</h2>
+      <p class="sub">The essentials for helping someone, or reaching your own machine.</p>
+      <div class="features">
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>Connect by ID</h3>
+          <p>Enter the other device's ID and password. That's the whole setup.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h3>Unattended access</h3>
+          <p>Reach your own PC any time, even when nobody is there to accept.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></div>
+          <h3>File transfer</h3>
+          <p>Move files between the two devices during a session.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div>
+          <h3>Clipboard sync</h3>
+          <p>Copy on one device, paste on the other.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg></div>
+          <h3>Own server</h3>
+          <p>Sessions run through <code>desk.novq.org</code>, preset in the app.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="padding-top:0">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">Three steps, under a minute.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Install NovQdesk</h3>
+          <p>On both devices. The server is already set — nothing to configure.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Share the ID</h3>
+          <p>Each device shows its own ID and password on the main screen.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Connect</h3>
+          <p>Enter the partner ID, confirm the password, and you're in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" style="padding-top:0">
+    <div class="wrap">
+      <div class="download">
+        <div>
+          <h2>Get NovQdesk for Windows</h2>
+          <p>The first Windows build is in progress. The download will appear here at desk.novq.org as soon as it's ready.</p>
+        </div>
+        <div class="dl-box">
+          <div class="dl-soon" aria-label="Windows download coming soon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+            Windows — coming soon
+          </div>
+          <button class="copy-server" id="copy-server" type="button">
+            <span>desk.novq.org</span><span id="copy-label">Copy server</span>
+          </button>
+          <p class="dl-note">Build in progress · no account needed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>NovQdesk · desk.novq.org</span>
+    <span>Built on the open-source <a href="https://github.com/pawandchill/rustdesk" target="_blank" rel="noopener">RustDesk</a> client (AGPL-3.0)</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var input = document.getElementById('partner-id');
+    var status = document.getElementById('win-status');
+    var form = document.getElementById('connect-form');
+
+    function digits(v) { return v.replace(/\D/g, '').slice(0, 9); }
+    function grouped(d) { return d.replace(/(\d{3})(?=\d)/g, '$1 '); }
+
+    input.addEventListener('input', function () {
+      input.value = grouped(digits(input.value));
+      status.textContent = 'Try it — type any 9-digit ID.';
+      status.className = 'win-status';
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = digits(input.value);
+      if (d.length < 9) {
+        status.textContent = 'That ID is short — NovQdesk IDs are 9 digits.';
+        status.className = 'win-status warn';
+        input.focus();
+        return;
+      }
+      status.textContent = 'Ready to connect to ' + grouped(d) + ' — this starts in the app once the Windows download is out.';
+      status.className = 'win-status ok';
+    });
+
+    var copyBtn = document.getElementById('copy-server');
+    var copyLabel = document.getElementById('copy-label');
+    copyBtn.addEventListener('click', function () {
+      function done() {
+        copyLabel.textContent = 'Copied';
+        setTimeout(function () { copyLabel.textContent = 'Copy server'; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('desk.novq.org').then(done, done);
+      } else {
+        done();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
