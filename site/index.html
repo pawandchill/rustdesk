@@ -4,13 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<title>NovQdesk — Remote Desktop on Your Own Server</title>
-<meta name="description" content="NovQdesk is remote desktop through its own server at desk.novq.org. Connect by ID, unattended access, file transfer and clipboard sync. Windows download coming soon." />
+<title>NovQdesk — Remote Desktop from Anywhere</title>
+<meta name="description" content="NovQdesk is remote desktop made simple. Connect by ID, unattended access, file transfer and clipboard sync. Windows download coming soon." />
 <link rel="canonical" href="https://desk.novq.org/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="NovQdesk" />
-<meta property="og:title" content="NovQdesk — Remote Desktop on Your Own Server" />
-<meta property="og:description" content="Connect by ID through desk.novq.org. Unattended access, file transfer, clipboard sync. Windows download coming soon." />
+<meta property="og:title" content="NovQdesk — Remote Desktop from Anywhere" />
+<meta property="og:description" content="Connect by ID. Unattended access, file transfer, clipboard sync. Windows download coming soon." />
 <meta property="og:url" content="https://desk.novq.org/" />
 <meta name="twitter:card" content="summary" />
 <meta name="theme-color" content="#07121f" />
@@ -45,7 +45,6 @@
   nav{margin-left:auto;display:flex;align-items:center;gap:6px}
   nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
   nav a:hover{color:var(--ink);background:var(--panel)}
-  .server-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--muted);white-space:nowrap}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none;animation:pulse 2.4s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,194,168,.45)}70%{box-shadow:0 0 0 7px rgba(0,194,168,0)}100%{box-shadow:0 0 0 0 rgba(0,194,168,0)}}
 
@@ -65,7 +64,6 @@
   h1{font-size:clamp(2.5rem,5.4vw,4rem);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px;font-weight:800}
   h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .lede{font-size:1.16rem;color:var(--muted);margin:0 0 30px;max-width:34rem}
-  .lede strong{color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:1.02rem;font-weight:600}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .btn{
     display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:14px;
@@ -115,7 +113,6 @@
   .feature .ic svg{width:21px;height:21px;stroke:var(--teal)}
   .feature h3{margin:0 0 6px;font-size:1.02rem;letter-spacing:-.01em}
   .feature p{margin:0;color:var(--muted);font-size:.92rem}
-  .feature code{font-family:"JetBrains Mono",monospace;font-size:.84rem;color:var(--ink)}
 
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
   .step{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
@@ -141,13 +138,6 @@
   }
   .dl-soon svg{width:21px;height:21px;flex:none}
   .dl-note{text-align:center;color:var(--faint);font-size:.88rem;margin:0}
-  .copy-server{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 16px;
-    background:rgba(7,18,31,.55);border:1px solid var(--line);border-radius:13px;color:var(--muted);
-    font-family:"JetBrains Mono",monospace;font-size:.9rem;cursor:pointer;width:100%;
-  }
-  .copy-server:hover{color:var(--ink)}
-  .copy-server span:last-child{font-family:"Manrope",sans-serif;font-weight:700;font-size:.85rem;color:var(--teal)}
 
   footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);font-size:.9rem}
   .foot{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}
@@ -169,7 +159,6 @@
   @media (max-width:520px){
     .features{grid-template-columns:1fr}
     .feature:last-child{grid-column:auto}
-    .server-pill{display:none}
     .connect-row{flex-direction:column}
     .connect-btn{width:100%}
     .your-id{font-size:1.7rem}
@@ -195,7 +184,6 @@
       <a href="#how">How it works</a>
       <a href="#download">Download</a>
     </nav>
-    <span class="server-pill"><span class="dot" aria-hidden="true"></span>desk.novq.org</span>
   </div>
 </header>
 
@@ -204,7 +192,7 @@
     <div class="wrap hero-grid">
       <div>
         <h1>Your computer,<br />from <span class="grad">anywhere.</span></h1>
-        <p class="lede">NovQdesk is remote desktop through its own server — <strong>desk.novq.org</strong>. Connect by ID, reach your PC when nobody is there, and move files like you were sitting at it.</p>
+        <p class="lede">NovQdesk is remote desktop made simple. Connect by ID, reach your PC when nobody is there, and move files like you were sitting at it.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#download">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -212,7 +200,7 @@
           </a>
           <a class="btn btn-ghost" href="#how">How it works</a>
         </div>
-        <p class="cta-note"><span class="dot" aria-hidden="true"></span>Server live at desk.novq.org · Windows build in progress</p>
+        <p class="cta-note"><span class="dot" aria-hidden="true"></span>Windows build in progress · no account needed</p>
       </div>
 
       <div class="window" aria-label="Preview of the NovQdesk app">
@@ -222,7 +210,7 @@
             <svg viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B5FFF"/><stop offset="1" stop-color="#00C2A8"/></linearGradient></defs><rect x="8" y="8" width="240" height="240" rx="52" fill="url(#lg2)"/><path d="M62 196 V60 l84 102 V60" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="176" cy="168" r="34" fill="none" stroke="#fff" stroke-width="20"/><path d="M198 192 L222 216" stroke="#fff" stroke-width="20" stroke-linecap="round"/></svg>
             NovQdesk
           </span>
-          <span class="win-server">desk.novq.org</span>
+          <span class="win-server">Ready</span>
         </div>
         <div class="win-body">
           <p class="win-label">Your ID</p>
@@ -267,9 +255,9 @@
           <p>Copy on one device, paste on the other.</p>
         </div>
         <div class="feature">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg></div>
-          <h3>Own server</h3>
-          <p>Sessions run through <code>desk.novq.org</code>, preset in the app.</p>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg></div>
+          <h3>No setup</h3>
+          <p>Install and connect. Nothing to configure, no account needed.</p>
         </div>
       </div>
     </div>
@@ -283,7 +271,7 @@
         <div class="step">
           <div class="num">1</div>
           <h3>Install NovQdesk</h3>
-          <p>On both devices. The server is already set — nothing to configure.</p>
+          <p>On both devices. Nothing to configure — just install and open.</p>
         </div>
         <div class="step">
           <div class="num">2</div>
@@ -304,16 +292,13 @@
       <div class="download">
         <div>
           <h2>Get NovQdesk for Windows</h2>
-          <p>The first Windows build is in progress. The download will appear here at desk.novq.org as soon as it's ready.</p>
+          <p>The first Windows build is in progress. The download will appear here as soon as it's ready.</p>
         </div>
         <div class="dl-box">
           <div class="dl-soon" aria-label="Windows download coming soon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
             Windows — coming soon
           </div>
-          <button class="copy-server" id="copy-server" type="button">
-            <span>desk.novq.org</span><span id="copy-label">Copy server</span>
-          </button>
           <p class="dl-note">Build in progress · no account needed</p>
         </div>
       </div>
@@ -323,7 +308,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>NovQdesk · desk.novq.org</span>
+    <span>NovQdesk — remote desktop, made simple</span>
     <span>Built on the open-source <a href="https://github.com/pawandchill/rustdesk" target="_blank" rel="noopener">RustDesk</a> client (AGPL-3.0)</span>
   </div>
 </footer>
@@ -356,19 +341,6 @@
       status.className = 'win-status ok';
     });
 
-    var copyBtn = document.getElementById('copy-server');
-    var copyLabel = document.getElementById('copy-label');
-    copyBtn.addEventListener('click', function () {
-      function done() {
-        copyLabel.textContent = 'Copied';
-        setTimeout(function () { copyLabel.textContent = 'Copy server'; }, 2000);
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText('desk.novq.org').then(done, done);
-      } else {
-        done();
-      }
-    });
   })();
 </script>
 </body>
