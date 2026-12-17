@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <title>NovQdesk — Remote Desktop from Anywhere</title>
-<meta name="description" content="NovQdesk is remote desktop made simple. Connect by ID, unattended access, file transfer and clipboard sync. Windows download coming soon." />
+<meta name="description" content="NovQdesk is remote desktop made simple. Connect by ID, unattended access, file transfer and clipboard sync. Windows first, other platforms later." />
 <link rel="canonical" href="https://desk.novq.org/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="NovQdesk" />
 <meta property="og:title" content="NovQdesk — Remote Desktop from Anywhere" />
-<meta property="og:description" content="Connect by ID. Unattended access, file transfer, clipboard sync. Windows download coming soon." />
+<meta property="og:description" content="Connect Windows PCs by ID. Unattended access, file transfer, clipboard sync. Windows first, other platforms later." />
 <meta property="og:url" content="https://desk.novq.org/" />
 <meta name="twitter:card" content="summary" />
 <meta name="theme-color" content="#07121f" />
@@ -84,7 +84,7 @@
   .win-bar i:first-child{background:#2f6db3}
   .win-title{display:flex;align-items:center;gap:8px;margin-left:8px;font-weight:700;font-size:.92rem}
   .win-title svg{width:20px;height:20px}
-  .win-server{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--faint)}
+  .win-ready{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--faint)}
   .win-body{padding:24px}
   .win-label{font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
   .your-id{font-family:"JetBrains Mono",monospace;font-size:2rem;font-weight:600;letter-spacing:.06em;margin:0 0 4px}
@@ -192,15 +192,14 @@
     <div class="wrap hero-grid">
       <div>
         <h1>Your computer,<br />from <span class="grad">anywhere.</span></h1>
-        <p class="lede">NovQdesk is remote desktop made simple. Connect by ID, reach your PC when nobody is there, and move files like you were sitting at it.</p>
+        <p class="lede">NovQdesk is remote desktop made simple for Windows. Connect by ID, reach your PC when nobody is there, and move files like you were sitting at it.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#download">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-            Windows — coming soon
+            Get NovQdesk for Windows
           </a>
           <a class="btn btn-ghost" href="#how">How it works</a>
         </div>
-        <p class="cta-note"><span class="dot" aria-hidden="true"></span>Windows build in progress · no account needed</p>
       </div>
 
       <div class="window" aria-label="Preview of the NovQdesk app">
@@ -210,15 +209,15 @@
             <svg viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B5FFF"/><stop offset="1" stop-color="#00C2A8"/></linearGradient></defs><rect x="8" y="8" width="240" height="240" rx="52" fill="url(#lg2)"/><path d="M62 196 V60 l84 102 V60" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="176" cy="168" r="34" fill="none" stroke="#fff" stroke-width="20"/><path d="M198 192 L222 216" stroke="#fff" stroke-width="20" stroke-linecap="round"/></svg>
             NovQdesk
           </span>
-          <span class="win-server">Ready</span>
+          <span class="win-ready">Preview</span>
         </div>
         <div class="win-body">
-          <p class="win-label">Your ID</p>
+          <p class="win-label">Your ID (example)</p>
           <p class="your-id">123 456 789
-            <small>Share this ID so someone can connect to this device.</small>
+            <small>Example only — your PC will show its own ID to share.</small>
           </p>
           <div class="win-divider"></div>
-          <p class="win-label"><label for="partner-id">Connect to another device</label></p>
+          <p class="win-label"><label for="partner-id">Connect to another PC</label></p>
           <form class="connect-row" id="connect-form">
             <input id="partner-id" inputmode="numeric" autocomplete="off" placeholder="Enter partner ID" aria-describedby="win-status" />
             <button class="connect-btn" type="submit">Connect</button>
@@ -237,27 +236,27 @@
         <div class="feature">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
           <h3>Connect by ID</h3>
-          <p>Enter the other device's ID and password. That's the whole setup.</p>
+          <p>Enter the other PC's ID and password to start a session.</p>
         </div>
         <div class="feature">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <h3>Unattended access</h3>
-          <p>Reach your own PC any time, even when nobody is there to accept.</p>
+          <p>Set a permanent password on your PC, then reach it any time — even when nobody is there to accept.</p>
         </div>
         <div class="feature">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></div>
           <h3>File transfer</h3>
-          <p>Move files between the two devices during a session.</p>
+          <p>Move files between the two PCs during a session.</p>
         </div>
         <div class="feature">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div>
           <h3>Clipboard sync</h3>
-          <p>Copy on one device, paste on the other.</p>
+          <p>Copy on one PC, paste on the other.</p>
         </div>
         <div class="feature">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg></div>
-          <h3>No setup</h3>
-          <p>Install and connect. Nothing to configure, no account needed.</p>
+          <h3>No account</h3>
+          <p>Install, open, and connect — no account needed.</p>
         </div>
       </div>
     </div>
@@ -266,17 +265,17 @@
   <section id="how" style="padding-top:0">
     <div class="wrap">
       <h2>How it works</h2>
-      <p class="sub">Three steps, under a minute.</p>
+      <p class="sub">Three steps.</p>
       <div class="steps">
         <div class="step">
           <div class="num">1</div>
           <h3>Install NovQdesk</h3>
-          <p>On both devices. Nothing to configure — just install and open.</p>
+          <p>Install it on the Windows PCs you want to connect. Other platforms come later.</p>
         </div>
         <div class="step">
           <div class="num">2</div>
           <h3>Share the ID</h3>
-          <p>Each device shows its own ID and password on the main screen.</p>
+          <p>Each PC shows its own ID and password on the main screen.</p>
         </div>
         <div class="step">
           <div class="num">3</div>
@@ -292,14 +291,13 @@
       <div class="download">
         <div>
           <h2>Get NovQdesk for Windows</h2>
-          <p>The first Windows build is in progress. The download will appear here as soon as it's ready.</p>
+          <p>Windows is first, with other platforms later. The download will appear here when it's ready.</p>
         </div>
         <div class="dl-box">
           <div class="dl-soon" aria-label="Windows download coming soon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
             Windows — coming soon
           </div>
-          <p class="dl-note">Build in progress · no account needed</p>
         </div>
       </div>
     </div>
@@ -337,7 +335,7 @@
         input.focus();
         return;
       }
-      status.textContent = 'Ready to connect to ' + grouped(d) + ' — this starts in the app once the Windows download is out.';
+      status.textContent = 'Ready to connect to ' + grouped(d) + ' in the NovQdesk app.';
       status.className = 'win-status ok';
     });
 
