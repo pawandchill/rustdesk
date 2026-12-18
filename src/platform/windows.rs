@@ -1544,7 +1544,7 @@ pub fn rename_exe_cmd(src_exe: &str, path: &str) -> ResultType<String> {
     } else {
         Ok(format!(
             "
-        move /Y \"{path}\\{src_exe_filename}\" \"{path}\\{app_name}.exe\"
+        copy /Y \"{path}\\{src_exe_filename}\" \"{path}\\{app_name}.exe\"
         ",
         ))
     }
@@ -1815,6 +1815,7 @@ chcp 65001
 md \"{path}\"
 {copy_exe}
 {rename_exe}
+if not exist "{exe}" exit /b 1
 reg add {subkey} /f
 reg add {subkey} /f /v DisplayIcon /t REG_SZ /d \"{display_icon}\"
 reg add {subkey} /f /v DisplayName /t REG_SZ /d \"{app_name}\"
@@ -1886,12 +1887,19 @@ fn get_before_uninstall(kill_self: bool) -> ResultType<String> {
     } else {
         format!(" /FI \"PID ne {}\"", get_current_pid())
     };
+    // NovQdesk: the shipped binary is still named rustdesk.exe, so a running
+    // copy under that name must also be stopped before install/uninstall.
+    let legacy_exe_kill = if app_name != "RustDesk" {
+        format!("\n    taskkill /F /IM rustdesk.exe{filter}")
+    } else {
+        String::new()
+    };
     Ok(format!(
         "
     chcp 65001
     {remove_service}
     taskkill /F /IM {broker_exe}
-    taskkill /F /IM {app_name}.exe{filter}
+    taskkill /F /IM {app_name}.exe{filter}{legacy_exe_kill}
     reg delete HKEY_CLASSES_ROOT\\.{ext} /f
     reg delete HKEY_CLASSES_ROOT\\{ext} /f
     netsh advfirewall firewall delete rule name=\"{app_name} Service\"
