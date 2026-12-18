@@ -167,12 +167,33 @@ class _PeerTabPageState extends State<PeerTabPage>
                     onTriggered: isMobile ? mobileShowTabVisibilityMenu : null,
                     child: InkWell(
                       child: Container(
-                        decoration: (hover.value
-                            ? (selected ? decoBorder : deco)
-                            : (selected ? decoBorder : null)),
-                        child: Icon(model.tabIcon(t), color: color)
-                            .paddingSymmetric(horizontal: 4),
-                      ).paddingSymmetric(horizontal: 4),
+                        decoration: BoxDecoration(
+                          color: selected
+                              ? MyTheme.accent.withOpacity(0.16)
+                              : (hover.value
+                                  ? Theme.of(context).colorScheme.background
+                                  : null),
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(
+                              color: selected
+                                  ? MyTheme.accent.withOpacity(0.55)
+                                  : Colors.transparent),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(model.tabIcon(t), color: color, size: 18),
+                            if (!stateGlobal.isPortrait.isTrue)
+                              Text(' ${model.tabTooltip(t)}',
+                                  style: TextStyle(
+                                      color: color,
+                                      fontSize: 13,
+                                      fontWeight: selected
+                                          ? FontWeight.w600
+                                          : FontWeight.normal)),
+                          ],
+                        ).paddingSymmetric(horizontal: 8, vertical: 4),
+                      ).paddingSymmetric(horizontal: 3),
                       onTap: isOptionFixed(kOptionPeerTabIndex)
                           ? null
                           : () async {

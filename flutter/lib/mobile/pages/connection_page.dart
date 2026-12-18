@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_size_text_field/auto_size_text_field.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_hbb/common/formatter/id_formatter.dart';
 import 'package:flutter_hbb/common/widgets/connection_page_title.dart';
 import 'package:flutter_hbb/models/state_model.dart';
@@ -9,6 +10,7 @@ import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_hbb/models/peer_model.dart';
+import 'package:flutter_hbb/models/peer_tab_model.dart';
 
 import '../../common.dart';
 import '../../common/widgets/peer_tab_page.dart';
@@ -94,6 +96,12 @@ class _ConnectionPageState extends State<ConnectionPage> {
         )
       ],
     ).marginOnly(top: 2, left: 10, right: 10);
+  }
+
+  void _switchPeerTab(int index) {
+    gFFI.peerTabModel.setCurrentTabCachedPeers([]);
+    gFFI.peerTabModel.setCurrentTab(index);
+    bind.setLocalFlutterOption(k: kOptionPeerTabIndex, v: index.toString());
   }
 
   /// Callback for the connect button.
@@ -352,7 +360,56 @@ class _ConnectionPageState extends State<ConnectionPage> {
       if (isWebDesktop)
         getConnectionPageTitle(context, true)
             .marginOnly(bottom: 10, top: 15, left: 12),
-      w
+      w,
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          IconButton(
+            tooltip: translate('Paste ID'),
+            icon: const Icon(Icons.content_paste_rounded),
+            color: MyTheme.accent,
+            onPressed: () async {
+              final data = await Clipboard.getData(Clipboard.kTextPlain);
+              final text = data?.text?.trim() ?? '';
+              if (text.isNotEmpty) {
+                setState(() => _idController.id = text);
+              }
+            },
+          ),
+          IconButton(
+            tooltip: translate('Recent sessions'),
+            icon: const Icon(Icons.access_time_filled),
+            color: MyTheme.accent,
+            onPressed: () => _switchPeerTab(PeerTabIndex.recent.index),
+          ),
+          IconButton(
+            tooltip: translate('Favorites'),
+            icon: const Icon(Icons.star_rounded),
+            color: MyTheme.accent,
+            onPressed: () => _switchPeerTab(PeerTabIndex.fav.index),
+          ),
+          IconButton(
+            tooltip: translate('Address book'),
+            icon: const Icon(Icons.contacts_rounded),
+            color: MyTheme.accent,
+            onPressed: () => _switchPeerTab(PeerTabIndex.ab.index),
+          ),
+          IconButton(
+            tooltip: translate('Theme'),
+            icon: Icon(Theme.of(context).brightness == Brightness.dark
+                ? Icons.light_mode_rounded
+                : Icons.dark_mode_rounded),
+            color: MyTheme.accent,
+            onPressed: () async {
+              await MyTheme.changeDarkMode(
+                  Theme.of(context).brightness == Brightness.dark
+                      ? ThemeMode.light
+                      : ThemeMode.dark);
+              if (mounted) setState(() {});
+            },
+          ),
+        ],
+      ),
     ]);
     return Align(
         alignment: Alignment.topCenter,

@@ -129,12 +129,12 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     return ChangeNotifierProvider.value(
       value: gFFI.serverModel,
       child: Container(
-        width: isIncomingOnly ? 300.0 : 252.0,
+        width: isIncomingOnly ? 320.0 : 288.0,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF062A3A), Color(0xFF075E63), Color(0xFF008F7A)],
+            colors: [Color(0xFF041E33), Color(0xFF064E5E), Color(0xFF00A88F)],
           ),
         ),
         child: Stack(
@@ -195,8 +195,17 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   }
 
   buildRightPane(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Container(
-      color: Theme.of(context).scaffoldBackgroundColor,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: dark
+              ? const [Color(0xFF071E2B), Color(0xFF0B3448)]
+              : const [Color(0xFFF7FCFB), Color(0xFFE3F4F0)],
+        ),
+      ),
       child: ConnectionPage(),
     );
   }

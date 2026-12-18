@@ -248,8 +248,8 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
 class MyTheme {
   MyTheme._();
 
-  static const Color grayBg = Color(0xFFE3F2EE);
-  static const Color accent = Color(0xFF008F7A);
+  static const Color grayBg = Color(0xFFEAF6F3);
+  static const Color accent = Color(0xFF00A88F);
   static const Color accent50 = Color(0x77008F7A);
   static const Color accent80 = Color(0xAA008F7A);
   static const Color canvasColor = Color(0xFF062A3A);
@@ -374,7 +374,7 @@ class MyTheme {
     useMaterial3: false,
     brightness: Brightness.light,
     hoverColor: Color.fromARGB(255, 213, 238, 232),
-    scaffoldBackgroundColor: Color(0xFFF4FAF8),
+    scaffoldBackgroundColor: Color(0xFFF2F8F7),
     dialogBackgroundColor: Colors.white,
     appBarTheme: AppBarTheme(
       shadowColor: Colors.transparent,
@@ -407,7 +407,7 @@ class MyTheme {
         bodyMedium:
             TextStyle(fontSize: 14, color: Colors.black87, height: 1.25),
         labelLarge: TextStyle(fontSize: 16.0, color: MyTheme.accent80)),
-    cardColor: grayBg,
+    cardColor: Colors.white,
     hintColor: Color(0xFFAAAAAA),
     visualDensity: VisualDensity.adaptivePlatformDensity,
     tabBarTheme: const TabBarTheme(
@@ -440,9 +440,15 @@ class MyTheme {
         backgroundColor: grayBg,
         foregroundColor: Colors.black87,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.0),
+          borderRadius: BorderRadius.circular(999),
         ),
       ),
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: Color(0xFFE0F2EF),
+      selectedColor: Color(0xFFBFEFE6),
+      side: BorderSide(color: Color(0xFF9ADBCB)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
     ),
     switchTheme: switchTheme(),
     radioTheme: radioTheme(),
@@ -452,7 +458,7 @@ class MyTheme {
         style:
             MenuStyle(backgroundColor: MaterialStatePropertyAll(Colors.white))),
     colorScheme: ColorScheme.light(
-        primary: Colors.blue, secondary: accent, background: grayBg),
+        primary: accent, secondary: Color(0xFF0B5FFF), background: Colors.white),
     popupMenuTheme: PopupMenuThemeData(
         color: Colors.white,
         shape: RoundedRectangleBorder(
@@ -560,8 +566,8 @@ class MyTheme {
         style: MenuStyle(
             backgroundColor: MaterialStatePropertyAll(Color(0xFF121212)))),
     colorScheme: ColorScheme.dark(
-      primary: Colors.blue,
-      secondary: accent,
+      primary: accent,
+      secondary: Color(0xFF38BDF8),
       background: Color(0xFF0E3448),
     ),
     popupMenuTheme: PopupMenuThemeData(

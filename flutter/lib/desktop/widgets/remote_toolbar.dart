@@ -856,8 +856,9 @@ class _RemoteToolbarState extends State<RemoteToolbar> {
       toolbarItems.add(_VoiceCallMenu(id: widget.id, ffi: widget.ffi));
     }
     if (!isWeb) toolbarItems.add(_RecordMenu());
+    toolbarItems.add(const _SessionTimer());
     toolbarItems.add(_CloseMenu(id: widget.id, ffi: widget.ffi));
-    final toolbarBorderRadius = BorderRadius.all(Radius.circular(4.0));
+    final toolbarBorderRadius = BorderRadius.all(Radius.circular(18.0));
     // innerAxis: how the toolbar icons themselves flow.
     // outerAxis: how the toolbar block and the handle stack against each other
     // (perpendicular to the dock edge, so the handle hangs off the interior face).
@@ -3823,5 +3824,48 @@ class _MinimizedMonitorSwitchButton extends StatelessWidget {
         ),
       );
     });
+  }
+}
+
+
+class _SessionTimer extends StatefulWidget {
+  const _SessionTimer({Key? key}) : super(key: key);
+  @override
+  State<_SessionTimer> createState() => _SessionTimerState();
+}
+
+class _SessionTimerState extends State<_SessionTimer> {
+  final _start = DateTime.now();
+  Timer? _timer;
+  String _label = '00:00';
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted) return;
+      final d = DateTime.now().difference(_start);
+      final h = d.inHours;
+      final m = d.inMinutes.remainder(60).toString().padLeft(2, '0');
+      final sec = d.inSeconds.remainder(60).toString().padLeft(2, '0');
+      setState(() => _label = h > 0 ? '$h:$m:$sec' : '$m:$sec');
+    });
+  }
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        const Icon(Icons.timer_outlined, size: 16, color: MyTheme.accent),
+        const SizedBox(width: 4),
+        Text(_label,
+            style: const TextStyle(
+                fontSize: 13, fontWeight: FontWeight.w600)),
+      ]),
+    );
   }
 }

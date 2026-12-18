@@ -376,6 +376,16 @@ class _PeerCardState extends State<_PeerCard>
                           style: Theme.of(context).textTheme.titleSmall,
                         )),
                       ]).paddingSymmetric(vertical: 8)),
+                      if (!Provider.of<PeerTabModel>(context, listen: false)
+                          .multiSelectionMode)
+                        IconButton(
+                          tooltip: translate('Connect'),
+                          icon: const Icon(Icons.arrow_forward_rounded,
+                              size: 18),
+                          color: MyTheme.accent,
+                          visualDensity: VisualDensity.compact,
+                          onPressed: () => widget.connect(context, peer.id),
+                        ),
                       checkBoxOrActionMoreLandscape(peer, isTile: false),
                     ],
                   ).paddingSymmetric(horizontal: 12.0),

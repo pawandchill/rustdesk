@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_hbb/common/widgets/connection_page_title.dart';
 import 'package:flutter_hbb/consts.dart';
 import 'package:flutter_hbb/desktop/widgets/popup_menu.dart';
@@ -13,6 +14,7 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:flutter_hbb/models/peer_model.dart';
+import 'package:flutter_hbb/models/peer_tab_model.dart';
 
 import '../../common.dart';
 import '../../common/formatter/id_formatter.dart';
@@ -36,6 +38,8 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
   final _svcStopped = Get.find<RxBool>(tag: 'stop-service');
   final _svcIsUsingPublicServer = true.obs;
   Timer? _updateTimer;
+  DateTime? _readySince;
+  final _elapsed = ''.obs;
 
   double get em => 14.0;
   double? get height => bind.isIncomingOnly() ? null : em * 3;
@@ -129,6 +133,10 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
               width: isIncomingOnly ? 226 : null,
               child: _buildConnStatusMsg(),
             ),
+            Obx(() => _elapsed.value.isEmpty
+                ? const SizedBox.shrink()
+                : Text('  \u00b7  ${_elapsed.value}',
+                    style: TextStyle(fontSize: em, color: MyTheme.accent))),
             // stop
             if (!isIncomingOnly) startServiceWidget(),
             // ready && public
@@ -179,6 +187,19 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
       stateGlobal.svcStatus.value = SvcStatus.ready;
     } else {
       stateGlobal.svcStatus.value = SvcStatus.notReady;
+    }
+    if (stateGlobal.svcStatus.value == SvcStatus.ready && !_svcStopped.value) {
+      _readySince ??= DateTime.now();
+      final d = DateTime.now().difference(_readySince!);
+      final h = d.inHours;
+      final m = d.inMinutes.remainder(60).toString().padLeft(2, '0');
+      final sec = d.inSeconds.remainder(60).toString().padLeft(2, '0');
+      final count = stateGlobal.videoConnCount.value;
+      _elapsed.value =
+          '${h > 0 ? '$h:' : ''}$m:$sec${count > 0 ? ' \u00b7 $count session${count == 1 ? '' : 's'}' : ''}';
+    } else {
+      _readySince = null;
+      _elapsed.value = '';
     }
     _svcIsUsingPublicServer.value = await bind.mainIsUsingPublicServer();
     try {
@@ -325,6 +346,12 @@ class _ConnectionPageState extends State<ConnectionPage>
     );
   }
 
+  void _switchPeerTab(int index) {
+    gFFI.peerTabModel.setCurrentTabCachedPeers([]);
+    gFFI.peerTabModel.setCurrentTab(index);
+    bind.setLocalFlutterOption(k: kOptionPeerTabIndex, v: index.toString());
+  }
+
   /// Callback for the connect button.
   /// Connects to the selected peer.
   void onConnect(
@@ -383,12 +410,37 @@ class _ConnectionPageState extends State<ConnectionPage>
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
       decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          borderRadius: const BorderRadius.all(Radius.circular(20)),
+          borderRadius: const BorderRadius.all(Radius.circular(24)),
+          boxShadow: [
+            BoxShadow(
+                color: MyTheme.accent.withOpacity(0.18),
+                blurRadius: 24,
+                offset: const Offset(0, 10)),
+          ],
           border: Border.all(color: MyTheme.accent.withOpacity(0.35))),
       child: Ink(
         child: Column(
           children: [
-            getConnectionPageTitle(context, false).marginOnly(bottom: 15),
+            Row(
+              children: [
+                Expanded(child: getConnectionPageTitle(context, false)),
+                IconButton(
+                  tooltip: translate('Theme'),
+                  icon: Icon(
+                      Theme.of(context).brightness == Brightness.dark
+                          ? Icons.light_mode_rounded
+                          : Icons.dark_mode_rounded,
+                      color: MyTheme.accent),
+                  onPressed: () async {
+                    await MyTheme.changeDarkMode(
+                        Theme.of(context).brightness == Brightness.dark
+                            ? ThemeMode.light
+                            : ThemeMode.dark);
+                    if (mounted) setState(() {});
+                  },
+                ),
+              ],
+            ).marginOnly(bottom: 15),
             Row(
               children: [
                 Expanded(
@@ -550,6 +602,50 @@ class _ConnectionPageState extends State<ConnectionPage>
                   },
                 )),
               ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 10.0),
+              child: Row(
+                children: [
+                  ActionChip(
+                    avatar: const Icon(Icons.content_paste_rounded, size: 16),
+                    label: Text(translate('Paste ID')),
+                    onPressed: () async {
+                      final data =
+                          await Clipboard.getData(Clipboard.kTextPlain);
+                      final text = data?.text?.trim() ?? '';
+                      if (text.isNotEmpty) {
+                        setState(() => _idController.id = text);
+                      }
+                    },
+                  ),
+                  const SizedBox(width: 8),
+                  ActionChip(
+                    avatar: const Icon(Icons.clear_rounded, size: 16),
+                    label: Text(translate('Clear')),
+                    onPressed: () => setState(() => _idController.id = ''),
+                  ),
+                  const Spacer(),
+                  IconButton(
+                    tooltip: translate('Recent sessions'),
+                    icon: const Icon(Icons.access_time_filled, size: 20),
+                    color: MyTheme.accent,
+                    onPressed: () => _switchPeerTab(PeerTabIndex.recent.index),
+                  ),
+                  IconButton(
+                    tooltip: translate('Favorites'),
+                    icon: const Icon(Icons.star_rounded, size: 20),
+                    color: MyTheme.accent,
+                    onPressed: () => _switchPeerTab(PeerTabIndex.fav.index),
+                  ),
+                  IconButton(
+                    tooltip: translate('Address book'),
+                    icon: const Icon(Icons.contacts_rounded, size: 20),
+                    color: MyTheme.accent,
+                    onPressed: () => _switchPeerTab(PeerTabIndex.ab.index),
+                  ),
+                ],
+              ),
             ),
             Padding(
               padding: const EdgeInsets.only(top: 13.0),
