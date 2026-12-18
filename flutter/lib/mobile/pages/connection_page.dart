@@ -377,6 +377,18 @@ class _ConnectionPageState extends State<ConnectionPage> {
             },
           ),
           IconButton(
+            tooltip: translate('Copy ID'),
+            icon: const Icon(Icons.content_copy_rounded),
+            color: MyTheme.accent,
+            onPressed: () async {
+              final id = _idController.id.trim();
+              if (id.isNotEmpty) {
+                await Clipboard.setData(ClipboardData(text: id));
+                showToast(translate('Copied'));
+              }
+            },
+          ),
+          IconButton(
             tooltip: translate('Recent sessions'),
             icon: const Icon(Icons.access_time_filled),
             color: MyTheme.accent,

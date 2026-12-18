@@ -51,6 +51,43 @@ class _PeerCardState extends State<_PeerCard>
   final double _cardRadius = 16;
   final double _tileRadius = 5;
   final double _borderWidth = 2;
+  bool _isFav = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadFav();
+  }
+
+  @override
+  void didUpdateWidget(covariant _PeerCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.peer.id != widget.peer.id) {
+      _loadFav();
+    }
+  }
+
+  Future<void> _loadFav() async {
+    final favs = (await bind.mainGetFav()).toList();
+    if (mounted) {
+      setState(() => _isFav = favs.contains(widget.peer.id));
+    }
+  }
+
+  Future<void> _toggleFav() async {
+    final favs = (await bind.mainGetFav()).toList();
+    if (favs.contains(widget.peer.id)) {
+      favs.remove(widget.peer.id);
+    } else {
+      favs.add(widget.peer.id);
+    }
+    await bind.mainStoreFav(favs: favs);
+    bind.mainLoadFavPeers();
+    if (mounted) {
+      setState(() => _isFav = favs.contains(widget.peer.id));
+    }
+    showToast(translate('Successful'));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -376,6 +413,23 @@ class _PeerCardState extends State<_PeerCard>
                           style: Theme.of(context).textTheme.titleSmall,
                         )),
                       ]).paddingSymmetric(vertical: 8)),
+                      if (!Provider.of<PeerTabModel>(context, listen: false)
+                          .multiSelectionMode)
+                        IconButton(
+                          tooltip: translate(_isFav
+                              ? 'Remove from Favorites'
+                              : 'Add to Favorites'),
+                          icon: Icon(
+                              _isFav
+                                  ? Icons.star_rounded
+                                  : Icons.star_outline_rounded,
+                              size: 18),
+                          color: _isFav
+                              ? const Color(0xFFF5A623)
+                              : Theme.of(context).hintColor,
+                          visualDensity: VisualDensity.compact,
+                          onPressed: _toggleFav,
+                        ),
                       if (!Provider.of<PeerTabModel>(context, listen: false)
                           .multiSelectionMode)
                         IconButton(

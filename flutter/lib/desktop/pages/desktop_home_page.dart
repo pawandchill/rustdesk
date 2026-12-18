@@ -246,7 +246,26 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                               letterSpacing: 1.2,
                               color: Color(0xFFBFEFE6)),
                         ).marginOnly(top: 5),
-                        buildPopupMenu(context)
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              tooltip: translate('Copy ID'),
+                              icon: const Icon(Icons.content_copy_rounded,
+                                  size: 16, color: Color(0xFF7CF2DC)),
+                              padding: EdgeInsets.zero,
+                              constraints: const BoxConstraints(
+                                  minWidth: 28, minHeight: 28),
+                              visualDensity: VisualDensity.compact,
+                              onPressed: () {
+                                Clipboard.setData(
+                                    ClipboardData(text: model.serverId.text));
+                                showToast(translate('Copied'));
+                              },
+                            ),
+                            buildPopupMenu(context),
+                          ],
+                        )
                       ],
                     ),
                   ),

@@ -117,26 +117,44 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
-              height: 8,
-              width: 8,
+              margin: EdgeInsets.only(left: em),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(4),
-                color: _svcStopped.value ||
-                        stateGlobal.svcStatus.value == SvcStatus.connecting
-                    ? kColorWarn
-                    : (stateGlobal.svcStatus.value == SvcStatus.ready
-                        ? Color.fromARGB(255, 50, 190, 166)
-                        : Color.fromARGB(255, 224, 79, 95)),
+                color: MyTheme.accent.withOpacity(0.12),
+                borderRadius: BorderRadius.circular(999),
+                border:
+                    Border.all(color: MyTheme.accent.withOpacity(0.45)),
               ),
-            ).marginSymmetric(horizontal: em),
-            Container(
-              width: isIncomingOnly ? 226 : null,
-              child: _buildConnStatusMsg(),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    height: 8,
+                    width: 8,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      color: _svcStopped.value ||
+                              stateGlobal.svcStatus.value ==
+                                  SvcStatus.connecting
+                          ? kColorWarn
+                          : (stateGlobal.svcStatus.value == SvcStatus.ready
+                              ? Color.fromARGB(255, 50, 190, 166)
+                              : Color.fromARGB(255, 224, 79, 95)),
+                    ),
+                  ).marginOnly(right: 8),
+                  Container(
+                    width: isIncomingOnly ? 226 : null,
+                    child: _buildConnStatusMsg(),
+                  ),
+                  Obx(() => _elapsed.value.isEmpty
+                      ? const SizedBox.shrink()
+                      : Text('  \u00b7  ${_elapsed.value}',
+                          style:
+                              TextStyle(fontSize: em, color: MyTheme.accent))),
+                ],
+              ),
             ),
-            Obx(() => _elapsed.value.isEmpty
-                ? const SizedBox.shrink()
-                : Text('  \u00b7  ${_elapsed.value}',
-                    style: TextStyle(fontSize: em, color: MyTheme.accent))),
             // stop
             if (!isIncomingOnly) startServiceWidget(),
             // ready && public
@@ -616,6 +634,18 @@ class _ConnectionPageState extends State<ConnectionPage>
                       final text = data?.text?.trim() ?? '';
                       if (text.isNotEmpty) {
                         setState(() => _idController.id = text);
+                      }
+                    },
+                  ),
+                  const SizedBox(width: 8),
+                  ActionChip(
+                    avatar: const Icon(Icons.content_copy_rounded, size: 16),
+                    label: Text(translate('Copy ID')),
+                    onPressed: () async {
+                      final id = _idController.id.trim();
+                      if (id.isNotEmpty) {
+                        await Clipboard.setData(ClipboardData(text: id));
+                        showToast(translate('Copied'));
                       }
                     },
                   ),
