@@ -748,8 +748,8 @@ class ConnectionManager extends StatelessWidget {
                                         MessageKey(client.peerId, client.id));
                                     final bar = navigationBarKey.currentWidget;
                                     if (bar != null) {
-                                      bar as BottomNavigationBar;
-                                      bar.onTap!(1);
+                                      bar as NavigationBar;
+                                      bar.onDestinationSelected!(1);
                                     }
                                   },
                                   icon: unreadTopRightBuilder(

@@ -38,7 +38,7 @@ class SettingsPage extends StatefulWidget implements PageShape {
   State<SettingsPage> createState() => _SettingsState();
 }
 
-const url = 'https://rustdesk.com/';
+const url = novqdeskSite;
 
 enum KeepScreenOn {
   never,
@@ -1057,16 +1057,30 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
             tiles: enhancementsTiles,
           ),
         SettingsSection(
+          title: Text('Account'),
+          tiles: [
+            SettingsTile(
+              title: Text('NovQdesk Panel'),
+              value: Padding(
+                padding: EdgeInsets.symmetric(vertical: 8),
+                child: Text('Sign in'),
+              ),
+              leading: Icon(Icons.account_circle_rounded),
+              onPressed: (context) => launchUrlString(novqdeskPanel),
+            ),
+          ],
+        ),
+        SettingsSection(
           title: Text(translate("About")),
           tiles: [
             SettingsTile(
                 onPressed: (context) async {
                   await launchUrl(Uri.parse(url));
                 },
-                title: Text('${translate('Version')}: $version'),
+                title: Text('NovQdesk ${translate('Version')}: $novqdeskVersion'),
                 value: Padding(
                   padding: EdgeInsets.symmetric(vertical: 8),
-                  child: Text('rustdesk.com',
+                  child: Text('desk.novq.org',
                       style: TextStyle(
                         decoration: TextDecoration.underline,
                       )),
@@ -1099,7 +1113,7 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
             SettingsTile(
               title: Text(translate("Privacy Statement")),
               onPressed: (context) =>
-                  launchUrlString('https://rustdesk.com/privacy.html'),
+                  launchUrlString(novqdeskSite),
               leading: Icon(Icons.privacy_tip),
             )
           ],
@@ -1207,17 +1221,17 @@ void showThemeSettings(OverlayDialogManager dialogManager) async {
 void showAbout(OverlayDialogManager dialogManager) {
   dialogManager.show((setState, close, context) {
     return CustomAlertDialog(
-      title: Text(translate('About RustDesk')),
+      title: Text('About NovQdesk'),
       content: Wrap(direction: Axis.vertical, spacing: 12, children: [
-        Text('Version: $version'),
+        Text('NovQdesk Version: $novqdeskVersion'),
         InkWell(
             onTap: () async {
-              const url = 'https://rustdesk.com/';
+              const url = novqdeskSite;
               await launchUrl(Uri.parse(url));
             },
             child: Padding(
               padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text('rustdesk.com',
+              child: Text('desk.novq.org',
                   style: TextStyle(
                     decoration: TextDecoration.underline,
                   )),

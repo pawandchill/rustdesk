@@ -76,20 +76,27 @@ class HomePageState extends State<HomePage> {
           // backgroundColor: MyTheme.grayBg,
           appBar: AppBar(
             centerTitle: true,
+            foregroundColor: Colors.white,
+            flexibleSpace: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(colors: [
+                  Color(0xFF062A33),
+                  MyTheme.accent,
+                ]),
+              ),
+            ),
             title: appTitle(),
             actions: _pages.elementAt(_selectedIndex).appBarActions,
           ),
-          bottomNavigationBar: BottomNavigationBar(
+          bottomNavigationBar: NavigationBar(
             key: navigationBarKey,
-            items: _pages
+            destinations: _pages
                 .map((page) =>
-                    BottomNavigationBarItem(icon: page.icon, label: page.title))
+                    NavigationDestination(icon: page.icon, label: page.title))
                 .toList(),
-            currentIndex: _selectedIndex,
-            type: BottomNavigationBarType.fixed,
-            selectedItemColor: MyTheme.accent, //
-            unselectedItemColor: MyTheme.darkGray,
-            onTap: (index) => setState(() {
+            selectedIndex: _selectedIndex,
+            indicatorColor: MyTheme.accent.withOpacity(0.22),
+            onDestinationSelected: (index) => setState(() {
               // close chat overlay when go chat page
               if (_selectedIndex != index) {
                 _selectedIndex = index;

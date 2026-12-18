@@ -63,6 +63,9 @@ final isWebOnLinux = isWebOnLinux_;
 final isWebOnMacOs = isWebOnMacOS_;
 var isMobile = isAndroid || isIOS;
 var version = '';
+const novqdeskVersion = '1.0.0';
+const novqdeskSite = 'https://desk.novq.org';
+const novqdeskPanel = 'https://desk.novq.org/panel/';
 int androidVersion = 0;
 
 // Only used on Linux.

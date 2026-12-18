@@ -132,7 +132,7 @@ class _ConnectionPageState extends State<ConnectionPage> {
         ? const SizedBox(height: 0)
         : InkWell(
             onTap: () async {
-              final url = 'https://rustdesk.com/download';
+              final url = novqdeskSite;
               // https://pub.dev/packages/url_launcher#configuration
               // https://developer.android.com/training/package-visibility/use-cases#open-urls-custom-tabs
               //
@@ -162,8 +162,18 @@ class _ConnectionPageState extends State<ConnectionPage> {
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
         child: Ink(
           decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            borderRadius: BorderRadius.all(Radius.circular(13)),
+            gradient: LinearGradient(colors: [
+              Theme.of(context).cardColor,
+              MyTheme.accent.withOpacity(0.12),
+            ]),
+            border: Border.all(color: MyTheme.accent.withOpacity(0.35)),
+            borderRadius: BorderRadius.all(Radius.circular(24)),
+            boxShadow: [
+              BoxShadow(
+                  color: MyTheme.accent.withOpacity(0.18),
+                  blurRadius: 18,
+                  offset: Offset(0, 8))
+            ],
           ),
           child: Row(
             children: <Widget>[
@@ -345,9 +355,11 @@ class _ConnectionPageState extends State<ConnectionPage> {
               SizedBox(
                 width: 60,
                 height: 60,
-                child: IconButton(
-                  icon: const Icon(Icons.arrow_forward,
-                      color: MyTheme.darkGray, size: 45),
+                child: IconButton.filled(
+                  icon: const Icon(Icons.arrow_forward_rounded, size: 30),
+                  style: IconButton.styleFrom(
+                      backgroundColor: MyTheme.accent,
+                      foregroundColor: Colors.white),
                   onPressed: onConnect,
                 ),
               ),
