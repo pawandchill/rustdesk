@@ -7,11 +7,22 @@ import '../../common.dart';
 Widget getConnectionPageTitle(BuildContext context, bool isWeb) {
   return Row(
     children: [
+      Container(
+        width: 34,
+        height: 34,
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+              colors: [Color(0xFF0B5FFF), Color(0xFF00C2A8)]),
+          borderRadius: BorderRadius.circular(11),
+        ),
+        child: const Icon(Icons.connected_tv_rounded,
+            color: Colors.white, size: 19),
+      ).marginOnly(right: 10),
       Expanded(
           child: Row(
         children: [
           AutoSizeText(
-            translate('Control Remote Desktop'),
+            'Connect to a device',
             maxLines: 1,
             style: Theme.of(context)
                 .textTheme
