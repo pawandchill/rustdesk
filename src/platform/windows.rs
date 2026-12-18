@@ -1815,7 +1815,7 @@ chcp 65001
 md \"{path}\"
 {copy_exe}
 {rename_exe}
-if not exist "{exe}" exit /b 1
+if not exist \"{exe}\" exit /b 1
 reg add {subkey} /f
 reg add {subkey} /f /v DisplayIcon /t REG_SZ /d \"{display_icon}\"
 reg add {subkey} /f /v DisplayName /t REG_SZ /d \"{app_name}\"
